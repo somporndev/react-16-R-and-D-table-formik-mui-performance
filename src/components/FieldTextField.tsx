@@ -8,18 +8,18 @@ interface Props {
   type?: 'text' | 'number' | 'select'
 }
 
+const TextFieldNew = React.memo(TextField)
 const FieldTextField: React.FC<Props> = ({ name, label, type = 'text' }) => {
   const [field, meta] = useField(name)
 
   if (typeof window !== 'undefined') {
     // eslint-disable-next-line no-console
-    console.log('Render FieldTextField:', name)
+    // console.log('Render FieldTextField dd:', name)
   }
 
   const errorText = meta.touched && meta.error ? meta.error : ''
-
   return (
-    <TextField
+    <TextFieldNew
       name={field.name}
       value={field.value ?? ''}
       onChange={field.onChange}

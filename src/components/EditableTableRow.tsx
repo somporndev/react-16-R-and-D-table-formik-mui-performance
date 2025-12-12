@@ -1,7 +1,7 @@
 import React from 'react';
 import { TableRow, TableCell } from '@material-ui/core';
-import FastTextField from './FastTextField';
-import FastSelectField from './FastSelectField';
+import FieldTextField from './FieldTextField';
+import FieldSelectField from './FieldSelectField';
 
 import type { FormikContextType } from 'formik';
 
@@ -54,13 +54,13 @@ const EditableTableRowComponent: React.FC<RowProps> = ({
         {columns.map((col) => (
           <TableCell key={`${parentKey}_${col.name}`}>
             {col.type === 'select' ? (
-              <FastSelectField
+              <FieldSelectField
                 name={`rows[${rowIndex}].${col.name}`}
                 label={col.label}
-                options={col.options}
+                // options={col.options}
               />
             ) : (
-              <FastTextField
+              <FieldTextField
                 name={`rows[${rowIndex}].${col.name}`}
                 label={col.label}
                 type={col.type}
@@ -82,13 +82,13 @@ const EditableTableRowComponent: React.FC<RowProps> = ({
             {subColumns.map((col) => (
               <TableCell key={`child_${parentKey}_${col.name}`}>
                 {col.type === 'select' ? (
-                  <FastSelectField
+                  <FieldSelectField
                     name={`rows[${rowIndex}].children[${j}].${col.name}`}
                     label={col.label}
-                    options={col.options}
+                    // options={col.options}
                   />
                 ) : (
-                  <FastTextField
+                  <FieldTextField
                     name={`rows[${rowIndex}].children[${j}].${col.name}`}
                     label={col.label}
                     type={col.type}
